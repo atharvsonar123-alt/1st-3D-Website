@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atharv — Computer Engineering &amp; Creative Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#3B82F6',
+            'silver': '#C7C6CD',
+            'primary': '#ADC6FF',
+            'on-primary': '#002E6A',
+            'primary-container': '#4D8EFF',
+            'on-primary-container': '#001C46',
+            'secondary': '#B9C8DE',
+            'on-secondary': '#233143',
+            'secondary-container': '#39485A',
+            'on-secondary-container': '#D4E4FA',
+            'tertiary': '#FFB786',
+            'on-tertiary': '#502400',
+            'error': '#FFB4AB',
+            'on-error': '#690005',
+            'background': '#121318',
+            'on-background': '#E3E1E9',
+            'surface': '#121318',
+            'surface-dim': '#0D0E13',
+            'surface-bright': '#38393E',
+            'surface-container-lowest': '#0D0E13',
+            'surface-container-low': '#1A1B20',
+            'surface-container': '#1E1F25',
+            'surface-container-high': '#292A2F',
+            'surface-container-highest': '#34343A',
+            'on-surface': '#E3E1E9',
+            'surface-variant': '#424754',
+            'on-surface-variant': '#C2C6D6',
+            'outline': '#8C909F',
+            'outline-variant': '#424754',
+            'inverse-surface': '#E3E1E9',
+            'inverse-on-surface': '#2F3036',
+            'shadow': '#000000',
+            'scrim': '#000000',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'chapter': '96px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Schibsted Grotesk"', 'sans-serif'],
+            'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+            'title': ['"Commissioner"', 'sans-serif'],
+            'body': ['"Commissioner"', 'sans-serif'],
+            'label': ['"Commissioner"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '180ms',
+            'surface-enter': '500ms',
+            'parallax-shift': '300ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'parallax-shift': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden">
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader__inner">
+      <div class="preloader__label">
+        <span>LOADING SEQUENCE</span>
+        <span id="preloader-percent" class="orbit-mono">0%</span>
+      </div>
+      <div class="preloader__track">
+        <div id="preloader-bar" class="preloader__bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="top" class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- Top Cinematic Progress Line -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-0.5 bg-primary-container z-50 transition-transform duration-state-change origin-left" style="width: 100%; transform: scaleX(0.08);"></div>
+
+    <!-- Left Floating Glassmorphic Navigation Rail (Desktop) -->
+    <aside aria-label="Primary Navigation" class="glass-nav hidden md:flex fixed left-5 top-1/2 -translate-y-1/2 z-40 w-[172px] flex-col gap-3 p-3.5 rounded-2xl">
+      <a href="#top" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl group hover:bg-white/[0.06] transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_rgba(173,198,255,0.8)] transition-transform duration-state-change group-hover:scale-125"></span>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-sm font-bold text-on-surface tracking-wider">ATHARV</span>
+          <span class="font-mono text-[10px] text-outline mt-1">// CE '26</span>
+        </div>
+      </a>
+
+      <div class="h-px bg-white/10 mx-1"></div>
+
+      <nav class="flex flex-col gap-1" aria-label="Desktop Sections">
+        <a href="#orbit-track" data-nav-section="orbit-track" class="left-nav-link is-active flex items-center gap-2.5 px-2.5 py-2 rounded-xl font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] transition-all duration-state-change">
+          <span class="material-symbols-outlined text-[18px] opacity-75" aria-hidden="true">360</span>
+          <span>Orbit</span>
+        </a>
+        <a href="#about" data-nav-section="about" class="left-nav-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] transition-all duration-state-change">
+          <span class="material-symbols-outlined text-[18px] opacity-75" aria-hidden="true">person</span>
+          <span>About</span>
+        </a>
+        <a href="#skills" data-nav-section="skills" class="left-nav-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] transition-all duration-state-change">
+          <span class="material-symbols-outlined text-[18px] opacity-75" aria-hidden="true">code</span>
+          <span>Skills</span>
+        </a>
+        <a href="#projects" data-nav-section="projects" class="left-nav-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] transition-all duration-state-change">
+          <span class="material-symbols-outlined text-[18px] opacity-75" aria-hidden="true">deployed_code</span>
+          <span>Projects</span>
+        </a>
+        <a href="#journey" data-nav-section="journey" class="left-nav-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] transition-all duration-state-change">
+          <span class="material-symbols-outlined text-[18px] opacity-75" aria-hidden="true">timeline</span>
+          <span>Journey</span>
+        </a>
+        <a href="#beyond" data-nav-section="beyond" class="left-nav-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-white/[0.06] transition-all duration-state-change">
+          <span class="material-symbols-outlined text-[18px] opacity-75" aria-hidden="true">auto_awesome</span>
+          <span>Beyond</span>
+        </a>
+      </nav>
+
+      <div class="h-px bg-white/10 mx-1"></div>
+
+      <a href="#contact" data-nav-section="contact" class="left-nav-link flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-primary/20 text-on-surface border border-white/15 hover:border-primary/50 font-label text-label-sm transition-all duration-state-change">
+        <span>Let's Connect</span>
+        <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">arrow_outward</span>
+      </a>
+    </aside>
+
+    <!-- Mobile Glassmorphic Header & Drawer -->
+    <header class="md:hidden fixed top-3 left-3 right-3 z-40">
+      <div class="glass-nav rounded-2xl px-4 h-14 flex items-center justify-between gap-3">
+        <a href="#top" class="inline-flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span class="font-display text-title-md text-on-surface tracking-tight">ATHARV</span>
+          <span class="font-mono text-label-sm text-outline">// CE '26</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.06] text-on-surface border border-white/15">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="glass-nav mt-2 rounded-2xl px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-2">
+          <a href="#orbit-track" class="mobile-nav-link font-label text-title-md text-on-surface-variant hover:text-on-surface py-1.5">Orbit</a>
+          <a href="#about" class="mobile-nav-link font-label text-title-md text-on-surface-variant hover:text-on-surface py-1.5">About</a>
+          <a href="#skills" class="mobile-nav-link font-label text-title-md text-on-surface-variant hover:text-on-surface py-1.5">Skills</a>
+          <a href="#projects" class="mobile-nav-link font-label text-title-md text-on-surface-variant hover:text-on-surface py-1.5">Projects</a>
+          <a href="#journey" class="mobile-nav-link font-label text-title-md text-on-surface-variant hover:text-on-surface py-1.5">Journey</a>
+          <a href="#beyond" class="mobile-nav-link font-label text-title-md text-on-surface-variant hover:text-on-surface py-1.5">Beyond The Screen</a>
+          <a href="#contact" class="mobile-nav-link font-label text-title-md text-primary py-1.5">Let's Connect</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Fixed Orbit Telemetry HUD (visible during scroll orbit) -->
+    <aside id="orbit-hud" class="hud" aria-label="Scroll animation progress">
+      <div class="hud__meta orbit-mono">
+        <span id="hud-frame">FRAME 01 / 80</span>
+        <span id="hud-angle">00°</span>
+      </div>
+      <div class="hud__rail" role="presentation">
+        <div id="hud-progress" class="hud__fill"></div>
+      </div>
+      <div class="hud__dots" aria-label="Scroll chapters">
+        <button type="button" class="hud__dot is-active" data-scroll-progress="0" aria-label="Jump to Front View"></button>
+        <button type="button" class="hud__dot" data-scroll-progress="0.38" aria-label="Jump to Three-Quarter View"></button>
+        <button type="button" class="hud__dot" data-scroll-progress="0.72" aria-label="Jump to Side Profile"></button>
+        <button type="button" class="hud__dot" data-scroll-progress="1" aria-label="Jump to End of Orbit"></button>
+      </div>
+    </aside>
+
+    <main class="flex-1">
+
+      <!-- ========================================================= -->
+      <!-- 1. INTERACTIVE 80-FRAME SCROLL ORBIT SEQUENCE             -->
+      <!-- ========================================================= -->
+      <section id="orbit-track" class="orbit-track" aria-label="3D Camera Orbit Scroll Sequence">
+        <div class="orbit-stage">
+          <canvas id="orbit-canvas" class="orbit-canvas"></canvas>
+          <div class="orbit-vignette" aria-hidden="true"></div>
+
+          <!-- Beat 01: Front Portrait -->
+          <div class="beat beat--center-bottom" data-start="0.00" data-end="0.24">
+            <p class="beat__eyebrow orbit-mono">PORTFOLIO // CE '26</p>
+            <h1 class="beat__title beat__title--signature">ATHARV <span class="text-primary">SONAR</span></h1>
+            <p class="beat__subtitle">Computer Engineering student, technology enthusiast &amp; aspiring software developer.</p>
+            <div class="scroll-cue">
+              <span class="scroll-cue__mouse">
+                <span class="scroll-cue__wheel"></span>
+              </span>
+              <span class="orbit-mono">SCROLL TO ORBIT</span>
+            </div>
+          </div>
+
+          <!-- Beat 02: Turning 3/4 -->
+          <div class="beat beat--left" data-start="0.26" data-end="0.54">
+            <p class="beat__eyebrow orbit-mono">01 // PERSPECTIVE</p>
+            <h2 class="beat__heading font-display">Curiosity Into Craft.</h2>
+            <p class="beat__copy">
+              Exploring ideas, building practical projects, and turning curiosity into meaningful digital experiences.
+            </p>
+          </div>
+
+          <!-- Beat 03: Approaching Profile -->
+          <div class="beat beat--left" data-start="0.56" data-end="0.84">
+            <p class="beat__eyebrow orbit-mono">02 // FOCUS AREAS</p>
+            <h2 class="beat__heading font-display">Built For Modern Web &amp; AI.</h2>
+            <ul class="beat__tags">
+              <li>Software Development</li>
+              <li>Web &amp; 3D Interfaces</li>
+              <li>Cloud &amp; AI</li>
+            </ul>
+          </div>
+
+          <!-- Beat 04: Full Profile Lock -->
+          <div class="beat beat--left" data-start="0.86" data-end="1.00">
+            <p class="beat__eyebrow orbit-mono">03 // PROFILE LOCKED</p>
+            <h2 class="beat__heading font-display">Ready To Explore.</h2>
+            <p class="beat__copy">
+              Continue scrolling to dive into my background, technical toolkit, projects, and journey.
+            </p>
+          </div>
+        </div>
+        <div class="orbit-bottom-fade" aria-hidden="true"></div>
+      </section>
+
+      <div class="md:pl-52">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+        <div class="h-px silver-hairline w-full"></div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 2. ABOUT ME                                               -->
+      <!-- ========================================================= -->
+      <section id="about" class="py-section md:py-chapter reveal-section scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Section Header -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-label-sm text-primary uppercase tracking-widest">01 // ABOUT ME</span>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                More Than Just Code.
+              </h2>
+            </div>
+
+            <!-- Narrative & Three Minimal Info Blocks -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <p class="font-body text-body-lg text-on-surface text-pretty">
+                  I'm Atharv, a Computer Engineering student at MIT Academy of Engineering, Pune.
+                </p>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  I'm interested in software development, modern web technologies, cloud computing and building practical solutions to real-world problems. I enjoy experimenting with technology, learning new concepts and transforming ideas into working projects.
+                </p>
+                <p class="font-body text-body-md text-primary text-pretty">
+                  I believe the best way to learn is to build.
+                </p>
+              </div>
+
+              <!-- Three Minimal Information Blocks -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant/50">
+                <article class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant/60">
+                  <span class="font-mono text-label-sm text-primary">01</span>
+                  <h3 class="font-headline text-title-md text-on-surface">Engineering Mindset</h3>
+                </article>
+
+                <article class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant/60">
+                  <span class="font-mono text-label-sm text-primary">02</span>
+                  <h3 class="font-headline text-title-md text-on-surface">Continuous Learning</h3>
+                </article>
+
+                <article class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant/60">
+                  <span class="font-mono text-label-sm text-primary">03</span>
+                  <h3 class="font-headline text-title-md text-on-surface">Creative Thinking</h3>
+                </article>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+        <div class="h-px silver-hairline w-full"></div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 3. TECHNICAL SKILLS (INTERACTIVE LEARNING JOURNEY)        -->
+      <!-- ========================================================= -->
+      <section id="skills" class="py-section md:py-chapter reveal-section scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-mono text-label-sm text-primary uppercase tracking-widest">02 // TECHNICAL SKILLS</span>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                An Evolving Toolkit.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                A transparent snapshot of my engineering learning journey—from foundational programming to modern web and cloud exploration.
+              </p>
+            </div>
+
+            <!-- Interactive Category Filter Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter skills by learning stage">
+              <button type="button" data-skill-filter="all" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-mono text-label-sm transition-colors duration-state-change" aria-selected="true">All</button>
+              <button type="button" data-skill-filter="programming" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-label-sm transition-colors duration-state-change hover:text-on-surface" aria-selected="false">Programming</button>
+              <button type="button" data-skill-filter="web" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-label-sm transition-colors duration-state-change hover:text-on-surface" aria-selected="false">Web Development</button>
+              <button type="button" data-skill-filter="exploring" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-mono text-label-sm transition-colors duration-state-change hover:text-on-surface" aria-selected="false">Currently Exploring</button>
+            </div>
+          </div>
+
+          <!-- 3-Column Skill Journey Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Category 1: Programming -->
+            <div data-skill-group="programming" class="skill-group-card flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-xl bg-surface-container-low border border-outline-variant/60 transition-colors duration-state-change hover:bg-surface-container">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-primary uppercase">01 // CORE</span>
+                  <span class="font-mono text-label-sm text-outline">Foundations</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-surface">Programming</h3>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Building algorithmic thinking, memory awareness, and problem-solving fluency.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-md border-t border-outline-variant/40">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-mono text-label-sm">
+                  <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">terminal</span>
+                  <span>C</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-mono text-label-sm">
+                  <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">code</span>
+                  <span>Python</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Category 2: Web Development -->
+            <div data-skill-group="web" class="skill-group-card flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-xl bg-surface-container-low border border-outline-variant/60 transition-colors duration-state-change hover:bg-surface-container">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-primary uppercase">02 // CRAFT</span>
+                  <span class="font-mono text-label-sm text-outline">Building</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-surface">Web Development</h3>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Structuring responsive interfaces, clean layouts, and interactive browser logic.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-md border-t border-outline-variant/40">
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-mono text-label-sm">
+                  <span>HTML</span>
+                </span>
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-mono text-label-sm">
+                  <span>CSS</span>
+                </span>
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant font-mono text-label-sm">
+                  <span>JavaScript</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Category 3: Currently Exploring -->
+            <div data-skill-group="exploring" class="skill-group-card flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-xl bg-surface-container-low border border-outline-variant/60 transition-colors duration-state-change hover:bg-surface-container">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-primary uppercase">03 // HORIZON</span>
+                  <span class="font-mono text-label-sm text-outline">Active Learning</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-surface">Currently Exploring</h3>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Diving into component architectures, 3D web graphics, and scalable cloud infrastructure.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-md border-t border-outline-variant/40">
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm">
+                  <span>React</span>
+                </span>
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm">
+                  <span>Three.js</span>
+                </span>
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm">
+                  <span>Cloud Computing</span>
+                </span>
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-sm">
+                  <span>DevOps</span>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+        <div class="h-px silver-hairline w-full"></div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 4. PROJECTS                                               -->
+      <!-- ========================================================= -->
+      <section id="projects" class="py-section md:py-chapter reveal-section scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-label-sm text-primary uppercase tracking-widest">03 // SELECTED WORK</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Things I've Been Building.
+            </h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xl">
+
+            <!-- Project 01: AI Visual Quality Inspector -->
+            <article class="group grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant/60 transition-colors duration-state-change hover:bg-surface-container hover:border-primary/60 items-center">
+              <div class="lg:col-span-7 overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant/40 aspect-video">
+                <img src="assets/project-inspector.jpg" alt="3D visualization of AI Visual Quality Inspector scanning a precision metallic component" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]" />
+              </div>
+              <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-md">
+                  <span class="font-mono text-label-sm text-primary">PROJECT 01 // CONCEPT</span>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                    AI Visual Quality Inspector
+                  </h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    An AI-powered computer vision concept designed to identify manufacturing defects and automate product quality inspection.
+                  </p>
+                  <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">Python</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">Computer Vision</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">AI Concept</span>
+                  </div>
+                </div>
+                <footer>
+                  <button type="button" data-project-id="inspector" class="view-project-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-primary hover:text-on-primary hover:border-primary">
+                    <span>View Project</span>
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Project 02: Beyond Us -->
+            <article class="group grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant/60 transition-colors duration-state-change hover:bg-surface-container hover:border-primary/60 items-center">
+              <div class="lg:col-span-7 lg:order-2 overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant/40 aspect-video">
+                <img src="assets/project-beyond-us.jpg" alt="Cosmic obsidian sphere with silver orbital rings representing Beyond Us visual storytelling" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]" />
+              </div>
+              <div class="lg:col-span-5 lg:order-1 flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-md">
+                  <span class="font-mono text-label-sm text-primary">PROJECT 02 // CREATIVE VENTURE</span>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                    Beyond Us
+                  </h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    A creative faceless content venture exploring science, mysteries, psychology and fascinating questions through engaging visual storytelling.
+                  </p>
+                  <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">Visual Storytelling</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">Science &amp; Psychology</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">AI Workflows</span>
+                  </div>
+                </div>
+                <footer>
+                  <button type="button" data-project-id="beyond" class="view-project-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-primary hover:text-on-primary hover:border-primary">
+                    <span>View Project</span>
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Project 03: Personal 3D Portfolio -->
+            <article class="group grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant/60 transition-colors duration-state-change hover:bg-surface-container hover:border-primary/60 items-center">
+              <div class="lg:col-span-7 overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant/40 aspect-video">
+                <img src="assets/project-3d-portfolio.jpg" alt="Futuristic 3D spatial web interface planes in obsidian and silver" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]" />
+              </div>
+              <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-md">
+                  <span class="font-mono text-label-sm text-primary">PROJECT 03 // INTERACTIVE WEB</span>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                    Personal 3D Portfolio
+                  </h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    An interactive personal website exploring 3D environments, cinematic transitions and modern web experiences.
+                  </p>
+                  <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">React</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">Three.js</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">GSAP</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm">Tailwind CSS</span>
+                  </div>
+                </div>
+                <footer>
+                  <button type="button" data-project-id="portfolio" class="view-project-btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-primary hover:text-on-primary hover:border-primary">
+                    <span>View Project</span>
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+        <div class="h-px silver-hairline w-full"></div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 5. MY JOURNEY (EVOLVING TIMELINE)                         -->
+      <!-- ========================================================= -->
+      <section id="journey" class="py-section md:py-chapter reveal-section scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-label-sm text-primary uppercase tracking-widest">04 // MY JOURNEY</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Where It's Heading.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <!-- Milestone 1 -->
+            <div class="flex flex-col gap-gutter-md p-gutter-lg rounded-xl bg-surface-container-low border border-outline-variant/60">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-title-md text-primary tabular-nums">2026</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+              </div>
+              <div class="h-px bg-outline-variant/50 w-full"></div>
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                Started Computer Engineering at MIT Academy of Engineering.
+              </p>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="flex flex-col gap-gutter-md p-gutter-lg rounded-xl bg-surface-container-low border border-outline-variant/60">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-title-md text-primary tabular-nums">2026</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              </div>
+              <div class="h-px bg-outline-variant/50 w-full"></div>
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                Began exploring programming, problem-solving and software development.
+              </p>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="flex flex-col gap-gutter-md p-gutter-lg rounded-xl bg-surface-container-low border border-outline-variant/60">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-title-md text-primary tabular-nums">2026</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-silver"></span>
+              </div>
+              <div class="h-px bg-outline-variant/50 w-full"></div>
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                Started building creative digital projects and experimenting with AI-assisted content creation.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+        <div class="h-px silver-hairline w-full"></div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 6. BEYOND THE SCREEN                                      -->
+      <!-- ========================================================= -->
+      <section id="beyond" class="py-section md:py-chapter reveal-section scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <span class="font-mono text-label-sm text-primary uppercase tracking-widest">05 // BEYOND THE SCREEN</span>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                Curiosity Has No Boundaries.
+              </h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Engineering is only one lens. Outside of coursework, I explore how storytelling, emerging tools, and hands-on experimentation intersect.
+              </p>
+
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+                <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_awesome</span>
+                  <span>Content creation</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">deployed_code</span>
+                  <span>Technology experimentation</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">visibility</span>
+                  <span>Exploring innovative ideas</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">layers</span>
+                  <span>Learning through practical projects</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Beyond Us Creative Venture Spotlight -->
+            <div class="lg:col-span-6">
+              <div class="p-gutter-lg md:p-gutter-xl rounded-xl bg-surface-container-lowest border border-outline-variant/60 flex flex-col gap-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span class="font-mono text-label-sm text-primary uppercase tracking-widest">CREATIVE VENTURE</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-silver font-mono text-label-sm">Beyond Us</span>
+                </div>
+                <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                  Beyond Us
+                </h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  A faceless visual storytelling venture dedicated to unpacking science, cosmic mysteries, human psychology, and thought-provoking questions—combining research, narrative pacing, and AI-assisted visual production.
+                </p>
+                <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant/40">
+                  <span class="font-mono text-label-sm text-outline">STATUS // ACTIVE EXPLORATION</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+        <div class="h-px silver-hairline w-full"></div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 7. CONTACT SECTION                                        -->
+      <!-- ========================================================= -->
+      <section id="contact" class="py-section md:py-chapter reveal-section scroll-mt-16">
+        <div class="max-w-4xl mx-auto px-page-margin md:px-gutter-xl text-center flex flex-col items-center gap-gutter-lg">
+          <span class="font-mono text-label-sm text-primary uppercase tracking-widest">06 // CONTACT</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Have Something Interesting in Mind?
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            I'm always interested in connecting with people, exchanging ideas and exploring exciting opportunities.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <a href="mailto:atharv@example.com" class="contact-action-link inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" data-contact-label="Email Me">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">mail</span>
+              <span>Email Me</span>
+            </a>
+
+            <a href="#contact" class="contact-action-link inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary" data-contact-label="LinkedIn">
+              <span>LinkedIn</span>
+              <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">arrow_outward</span>
+            </a>
+
+            <a href="#contact" class="contact-action-link inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary" data-contact-label="GitHub">
+              <span>GitHub</span>
+              <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">arrow_outward</span>
+            </a>
+
+            <a href="#contact" class="contact-action-link inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary" data-contact-label="Instagram">
+              <span>Instagram</span>
+              <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      </div>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- 8. MINIMAL FOOTER                                         -->
+    <!-- ========================================================= -->
+    <footer class="md:pl-52 border-t border-outline-variant/40 bg-surface-container-lowest py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-mono text-label-sm text-on-surface tracking-wider">ATHARV © 2026</span>
+        <p class="font-body text-label-lg text-on-surface-variant">
+          "Designed with curiosity. Built with purpose."
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Project Concept Modal -->
+  <div id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-scrim/80 backdrop-blur-md">
+    <div class="w-full max-w-xl rounded-xl bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="modal-eyebrow" class="font-mono text-label-sm text-primary uppercase"></span>
+          <h3 id="modal-title" class="font-headline text-headline-md text-on-surface"></h3>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close project details" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:border-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-desc" class="font-body text-body-md text-on-surface-variant text-pretty"></p>
+      <div id="modal-note" class="p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant/50 font-mono text-label-sm text-silver"></div>
+    </div>
+  </div>
+
+  <!-- Placeholder Link Feedback Toast -->
+  <div id="contact-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 px-gutter-lg py-gutter-md rounded-full bg-surface-container-high border border-primary/50 text-on-surface font-label text-label-lg shadow-xl">
+    <span id="contact-toast-text"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
